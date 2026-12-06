@@ -48,7 +48,7 @@ def UM(b,m,p,t):
  b[m[0][-1]]=0
  for c,q in zip(m[1],t):b[c]=q
  b[m[0][0]]=p
-def E(b):
+def V(b):
  v=0
  for i,p in enumerate(b):
   if p:v+=(300 if p%2==0 else 100+((i//4) if p<3 else 7-i//4)*5)*(1 if p<3 else -1)
@@ -66,7 +66,7 @@ def S(b,s,d,q,a,be):
  mv=G(b,s)
  if not mv:return -9999-d
  cp=bool(mv[0][1])
- if d<=0 and (not cp or q>8):return (1-2*s)*E(b)
+ if d<=0 and (not cp or q>8):return (1-2*s)*V(b)
  mv.sort(key=lambda m:(-len(m[1]),-m[2]))
  if z:
   for i,m in enumerate(mv):
