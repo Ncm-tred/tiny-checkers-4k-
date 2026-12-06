@@ -51,7 +51,7 @@ def UM(b,m,p,t):
 def V(b):
  v=0
  for i,p in enumerate(b):
-  if p:v+=(300 if p%2==0 else 100+((i//4) if p<3 else 7-i//4)*5)*(1 if p<3 else -1)
+  if p:v+=(200 if p%2==0 else 100+((i//4) if p<3 else 7-i//4)*5)*(1 if p<3 else -1)
  return v
 TT={};ND=[0];AB=[0];LIM=16000;K=[0]*26
 def S(b,s,d,q,a,be):
