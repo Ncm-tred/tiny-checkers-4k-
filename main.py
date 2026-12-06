@@ -53,7 +53,7 @@ def V(b):
  for i,p in enumerate(b):
   if p:v+=(300 if p%2==0 else 100+((i//4) if p<3 else 7-i//4)*5)*(1 if p<3 else -1)
  return v
-TT={};ND=[0];AB=[0];LIM=16000
+TT={};ND=[0];AB=[0];LIM=16000;K=[0]*26
 def S(b,s,d,q,a,be):
  ND[0]+=1
  if AB[0] or ND[0]>LIM:AB[0]=1;return 0
@@ -71,13 +71,17 @@ def S(b,s,d,q,a,be):
  if z:
   for i,m in enumerate(mv):
    if m[0]==z:mv.insert(0,mv.pop(i));break
+ for w in K[d*2:d*2+2]:
+  if w:
+   for i,m in enumerate(mv):
+    if m[0]==w:mv.insert(0,mv.pop(i));break
  ao=a;f=0;bv=-99999
  for m in mv:
   p,t=MK(b,m);v=-S(b,1-s,d-1 if d>0 else 0,q+(d<=0),-be,-a);UM(b,m,p,t)
   if AB[0]:return 0
   if v>bv:bv=v;z=m[0]
   if v>a:a=v
-  if a>=be:f=1;break
+  if a>=be:f=1;K[d*2+1]=K[d*2];K[d*2]=m[0];break
  if not f and bv<=ao:f=2
  if len(TT)>200000:TT.clear()
  TT[k]=(d,bv,f,z)
@@ -98,7 +102,7 @@ def CH(pos,legal):
     if v>bv:bv=v;bm=m
     if v>a:a=v
    if AB[0] or bm is None:break
-   best=bm
+   best=bm;mv.insert(0,mv.pop(mv.index(bm)))
   r="".join(F[(x%4)*2+(x//4)%2]+str(x//4+1) for x in best[0])
   return r if r in legal else legal[0]
  except Exception:
