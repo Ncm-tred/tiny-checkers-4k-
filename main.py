@@ -69,7 +69,7 @@ def S(b,s,d,q,a,be):
  if not mv:return -9999-d
  cp=bool(mv[0][1])
  if d<=0 and (not cp or q>8):return (1-2*s)*V(b)
- mv.sort(key=lambda m:(-len(m[1]),-m[2]))
+ mv.sort(key=lambda m:(-sum(3 if b[t]%2==0 else 1 for t in m[1]),-m[2],-(m[0][-1]//4 if s==0 else 7-m[0][-1]//4)))
  if z:
   for i,m in enumerate(mv):
    if m[0]==z:mv.insert(0,mv.pop(i));break
@@ -94,7 +94,7 @@ def CH(pos,legal):
   for i,c in enumerate(f[0]):b[i]=".bBwW".index(c)
   s=0 if f[1]=="b" else 1
   mv=G(b,s)
-  mv.sort(key=lambda m:(-len(m[1]),-m[2]))
+  mv.sort(key=lambda m:(-sum(3 if b[t]%2==0 else 1 for t in m[1]),-m[2],-(m[0][-1]//4 if s==0 else 7-m[0][-1]//4)))
   ND[0]=0;AB[0]=0;best=mv[0]
   for d in range(2,13) if len(mv)>1 else ():
    bv=-99999;bm=None;a=-99999
