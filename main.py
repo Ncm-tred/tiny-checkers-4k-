@@ -53,7 +53,7 @@ def V(b):
  for i,p in enumerate(b):
   if p:
    f=(i%4)*2+(i//4)%2;c=5 if 1<f<6 else 0
-   v+=((300 if p%2==0 else 100+((i//4) if p<3 else 7-i//4)*8)+c)*(1 if p<3 else -1)
+   v+=((300 if p%2==0 else 100+((i//4) if p<3 else 7-i//4)*8+(6 if (i//4)==(0 if p<3 else 7) else 0)+(10 if (i//4)==(6 if p<3 else 1) else 0))+c)*(1 if p<3 else -1)
  return v
 TT={};ND=[0];AB=[0];LIM=20000;K=[0]*26
 def S(b,s,d,q,a,be):
